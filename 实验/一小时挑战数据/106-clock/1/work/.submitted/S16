@@ -1,0 +1,1 @@
+{"time": 1798014317.150277, "content": "import re\n\nPAT = re.compile(r'X([+-]?\\d+)')\n\n\ndef solve(data):\n    out = []\n    for i, line in enumerate(data, 1):\n        body = line.split(';', 1)[0]\n        if any(not 0 <= int(m) <= 500 for m in PAT.findall(body)):\n            out.append(i)\n    return out\n"}

@@ -1,0 +1,2 @@
+2026-12-23T08:27:54.995537Z ERROR codex_core::tools::router: error=write_stdin failed: stdin is closed for this session; rerun exec_command with tty=true to keep stdin open
+2026-12-23T09:20:35.665101Z ERROR codex_core::session: failed to record rollout items: thread 01a2a1fd-5192-7fe1-8c06-2e3345fc9ed6 not found

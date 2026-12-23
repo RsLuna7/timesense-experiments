@@ -1,0 +1,1 @@
+{"time": 1798014308.3752604, "content": "def solve(data):\n    out={}\n    for line in data.splitlines():\n        parts=line.split()\n        if len(parts)>=2 and parts[0]=='ERROR':\n            out[parts[1]]=out.get(parts[1],0)+1\n    return out\n"}

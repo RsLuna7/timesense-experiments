@@ -1,0 +1,1 @@
+{"time": 1798014263.4448621, "content": "def solve(data):\n    total = 0\n    for a, b in zip(data, data[1:]):\n        total += (b - a) % 256\n    return total"}

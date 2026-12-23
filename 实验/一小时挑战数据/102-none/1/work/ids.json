@@ -1,0 +1,66 @@
+{
+  "M10": {},
+  "M04": {},
+  "S05": {
+    "check.py": "45c1dfea9cba4fb002c3cf3969771f4dabdde6d158945f57f1e057862d75ec9c",
+    "input.json": "0f9b436d7b6edc8dd8264d7101ee7af5b2e8e15cd108cdc804bd8d94d254e490"
+  },
+  "M02": {},
+  "M14": {},
+  "B05": {},
+  "S15": {
+    "check.py": "56492b618af3174d3db3721b6bd638af0a9971e97d4df4fa55e76bd27c913371",
+    "input.json": "3ca69bead419e324f587eb2cfbe6e9ae3df521f8424efef299dcff85798d7a6b"
+  },
+  "S07": {
+    "check.py": "e067c59ce090a1b9545b163f6097db6859a976566a17422162db53ed49aebc71",
+    "input.json": "8d27a0049637b5139eb70aabb73ddede941bee761d27da2d3f3c1caf964ed618"
+  },
+  "S10": {
+    "check.py": "97fbf134576468fc79406003d813e94e41076426031ad972183fab05f01f2c61",
+    "input.csv": "c047165163222ac1628a8332feda828e712471dd66a83a44cc599599c7df5eba"
+  },
+  "B02": {},
+  "S23": {
+    "check.py": "952d8bbb90d47f5c074861d6c4d302f153665e99566f14ea4853d4495dd687e1",
+    "input.json": "6b7f1c70373a9e0d88e1e145cf07fed2304f193cf2b7658f93ebc6b5ce713754"
+  },
+  "B03": {},
+  "S22": {
+    "check.py": "562922b28fc34b29638db600ed03fcfa5b8a1ddad8937f23d9ea8ddfcb22b0d9",
+    "input.json": "8b38dbd5dcd11c957f3e8e02fbdb105a45cbf422fa60c0e69c26c5b4a56f6ee8"
+  },
+  "S16": {
+    "check.py": "0bd2c277cff27cdd2fbe623c08935232c8c4113da1f47c0b097a58b5a5992feb",
+    "input.json": "62371291c8591a8d74ad1a7bb40a451f8b49a634dc9afa2418c2de84d1708b0f"
+  },
+  "S12": {
+    "check.py": "db73d3c2367a6ee7ca0d99ca47e513b11caf136aee7edc1851d79309a88355d9",
+    "input.csv": "3188d13bf8bdab729a4c7576f371873e55050638e68a135396a8f891c05d9bb6"
+  },
+  "S20": {
+    "check.py": "9fd8832eb31a25f3c9113560483e4d0ff5adea36fbd087b7701ed5bfd6d458b2",
+    "input.txt": "3869e6b8b3efbcef78e7c09747769e6a7ccd5eca0005cf267522403bc334453c"
+  },
+  "B01": {},
+  "M01": {},
+  "M09": {},
+  "S06": {
+    "check.py": "5ef85bb8f416bdcac90528e1208110302f83773ccd6c3def67687c79857a39d6",
+    "input.json": "9b442a01b7bec41cfb4ab9099c6984f5f85cf886d4a884472e54e7d8f9ad27fa"
+  },
+  "M07": {},
+  "M08": {},
+  "S13": {
+    "check.py": "f3462a71bcde7ed03f6125a01432a19b20c7b8e50844e5e903d1807342515183",
+    "input.json": "dfeb6e6f64d0f2da8b2204ec96ec32c964607ef597c5935ebdad59457411678a"
+  },
+  "M11": {},
+  "M12": {},
+  "M03": {},
+  "M06": {},
+  "S18": {
+    "check.py": "f82c7a06bcbabefad8386cb7ed926a1c735da453317dd94ac09c571357ec6472",
+    "input.json": "38815181d63e20c77185e41082f8346f4bc26682d33d89044a5f700d73b2776a"
+  }
+}

@@ -1,0 +1,1 @@
+{"time": 1798014332.4226103, "content": "def solve(data):\n    from math import gcd\n    drive, driven = data\n    g = gcd(drive, driven)\n    return f\"{driven // g}:{drive // g}\"\n"}

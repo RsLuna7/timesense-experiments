@@ -1,0 +1,1 @@
+{"time": 1798010651.359897, "content": "def solve(data):\n    best={}\n    for line in data.splitlines():\n        parts=line.split(',')\n        if len(parts)!=3: continue\n        rid, t, v = parts\n        try: n=int(t)\n        except ValueError: continue\n        if rid not in best or n>=best[rid][0]: best[rid]=(n, v)\n    return {k: v for k,(_,v) in best.items()}\n"}

@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/codex-home/timesense/hook.cmd",
+            "commandWindows": "C:/codex-home/timesense/hook.cmd",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "C:/codex-home/timesense/hook.cmd",
+            "commandWindows": "C:/codex-home/timesense/hook.cmd",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+{"time": 1798014315.977846, "content": "def solve(data):\n    import math\n    v, d = data\n    return int(1000 * v / (math.pi * d))\n"}

@@ -1,0 +1,1 @@
+{"time": 1798014308.2062852, "content": "def solve(data):\n    import math\n    a,b=data\n    g=math.gcd(a,b)\n    return '{}:{}'.format(b//g,a//g)\n"}

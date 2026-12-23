@@ -1,0 +1,1 @@
+{"time": 1798007255.471856, "content": "def solve(data):\n    vals=[v for v in data if v is not None]\n    return round(sum(vals)/len(vals),2) if vals else None\n"}

@@ -1,0 +1,1 @@
+{"time": 1798007200.393004, "content": "def solve(data):\n    demand,stock=data\n    return {k:demand[k]-stock.get(k,0) for k in demand if demand[k]-stock.get(k,0)>0}\n"}

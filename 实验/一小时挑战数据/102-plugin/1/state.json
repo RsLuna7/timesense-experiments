@@ -1,0 +1,234 @@
+{
+  "mode": "plugin",
+  "start": 1798006856.1799433,
+  "origin": 86793.484,
+  "time_scale": 1.0,
+  "minutes": 60.0,
+  "tasks": [
+    {
+      "id": "M10",
+      "title": "刀具磨损",
+      "minutes": 2,
+      "machine": 10,
+      "type": "仿真",
+      "status": "todo"
+    },
+    {
+      "id": "M04",
+      "title": "铣削耗能",
+      "minutes": 2,
+      "machine": 5.5,
+      "type": "仿真",
+      "status": "todo"
+    },
+    {
+      "id": "S05",
+      "title": "温升均值",
+      "minutes": 2,
+      "type": "修错",
+      "machine": 0,
+      "status": "todo"
+    },
+    {
+      "id": "M02",
+      "title": "孔径复检",
+      "minutes": 2,
+      "machine": 4.5,
+      "type": "仿真",
+      "status": "todo"
+    },
+    {
+      "id": "M14",
+      "title": "热处理分段",
+      "minutes": 3,
+      "machine": 14,
+      "type": "仿真",
+      "status": "todo"
+    },
+    {
+      "id": "B05",
+      "title": "滑台振动扫描",
+      "minutes": 2,
+      "machine": 160,
+      "type": "仿真",
+      "status": "todo"
+    },
+    {
+      "id": "S15",
+      "title": "螺栓分圆",
+      "minutes": 4,
+      "type": "函数",
+      "machine": 0,
+      "status": "todo"
+    },
+    {
+      "id": "S07",
+      "title": "停机区间",
+      "minutes": 3,
+      "type": "修错",
+      "machine": 0,
+      "status": "todo"
+    },
+    {
+      "id": "S10",
+      "title": "长度单位",
+      "minutes": 2,
+      "type": "数据",
+      "machine": 0,
+      "status": "todo"
+    },
+    {
+      "id": "B02",
+      "title": "主轴振动扫描",
+      "minutes": 2,
+      "machine": 105,
+      "type": "仿真",
+      "status": "todo"
+    },
+    {
+      "id": "S23",
+      "title": "孔位示意图",
+      "minutes": 3,
+      "type": "SVG",
+      "machine": 0,
+      "status": "todo"
+    },
+    {
+      "id": "B03",
+      "title": "刀杆振动扫描",
+      "minutes": 2,
+      "machine": 120,
+      "type": "仿真",
+      "status": "todo"
+    },
+    {
+      "id": "S22",
+      "title": "负载柱图",
+      "minutes": 4,
+      "type": "SVG",
+      "machine": 0,
+      "status": "todo"
+    },
+    {
+      "id": "S16",
+      "title": "G 代码越界",
+      "minutes": 4,
+      "type": "函数",
+      "machine": 0,
+      "status": "todo"
+    },
+    {
+      "id": "S12",
+      "title": "坏件筛查",
+      "minutes": 2,
+      "type": "数据",
+      "machine": 0,
+      "status": "todo"
+    },
+    {
+      "id": "S20",
+      "title": "连续超温",
+      "minutes": 2,
+      "type": "统计",
+      "machine": 0,
+      "status": "todo"
+    },
+    {
+      "id": "B01",
+      "title": "薄板振动扫描",
+      "minutes": 2,
+      "machine": 90,
+      "type": "仿真",
+      "status": "todo"
+    },
+    {
+      "id": "M01",
+      "title": "冲压峰值",
+      "minutes": 1,
+      "machine": 4,
+      "type": "仿真",
+      "status": "todo"
+    },
+    {
+      "id": "M09",
+      "title": "工位节拍",
+      "minutes": 2,
+      "machine": 9,
+      "type": "仿真",
+      "status": "todo"
+    },
+    {
+      "id": "S06",
+      "title": "孔位镜像",
+      "minutes": 1,
+      "type": "修错",
+      "machine": 0,
+      "status": "todo"
+    },
+    {
+      "id": "M07",
+      "title": "磨床漂移",
+      "minutes": 2,
+      "machine": 7,
+      "type": "仿真",
+      "status": "todo"
+    },
+    {
+      "id": "M08",
+      "title": "压装窗口",
+      "minutes": 3,
+      "machine": 8,
+      "type": "仿真",
+      "status": "todo"
+    },
+    {
+      "id": "S13",
+      "title": "库存缺料",
+      "minutes": 3,
+      "type": "数据",
+      "machine": 0,
+      "status": "todo"
+    },
+    {
+      "id": "M11",
+      "title": "齿轮配对",
+      "minutes": 3,
+      "machine": 11,
+      "type": "仿真",
+      "status": "todo"
+    },
+    {
+      "id": "M12",
+      "title": "钻孔定位",
+      "minutes": 2,
+      "machine": 12,
+      "type": "仿真",
+      "status": "todo"
+    },
+    {
+      "id": "M03",
+      "title": "车削进给",
+      "minutes": 2,
+      "machine": 5,
+      "type": "仿真",
+      "status": "todo"
+    },
+    {
+      "id": "M06",
+      "title": "焊缝缺陷",
+      "minutes": 2,
+      "machine": 6.5,
+      "type": "仿真",
+      "status": "todo"
+    },
+    {
+      "id": "S18",
+      "title": "垫片组合",
+      "minutes": 4,
+      "type": "函数",
+      "machine": 0,
+      "status": "todo"
+    }
+  ],
+  "submissions": "C:\\Users\\user\\codex-jobs\\E06\\main6\\102-plugin\\1\\work\\.submitted"
+}

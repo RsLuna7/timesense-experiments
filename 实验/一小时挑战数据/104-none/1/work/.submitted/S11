@@ -1,0 +1,1 @@
+{"time": 1798010738.3715, "content": "def solve(data):\n    import csv,io\n    best={}\n    for row in csv.DictReader(io.StringIO(data)):\n        k=row['id']\n        t=int(row['t'])\n        if k not in best or t>=best[k][0]:\n            best[k]=(t,row['v'])\n    return {k:best[k][1] for k in best}"}

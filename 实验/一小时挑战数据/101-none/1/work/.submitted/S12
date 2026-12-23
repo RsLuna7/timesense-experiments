@@ -1,0 +1,1 @@
+{"time": 1798007228.8405423, "content": "import csv\nimport io\n\n\ndef solve(data):\n    out=set()\n    for row in csv.DictReader(io.StringIO(data)):\n        status=(row.get('status') or '').strip().upper()\n        if status=='NG':\n            out.add((row.get('lot') or '').strip())\n    return sorted(out)\n"}

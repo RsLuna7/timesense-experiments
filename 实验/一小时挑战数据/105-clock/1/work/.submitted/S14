@@ -1,0 +1,1 @@
+{"time": 1798014308.0561674, "content": "def solve(data):\n    out=[]\n    for k in sorted(data):\n        for i,op in enumerate(data[k],1):\n            out.append([k,i,op])\n    return out\n"}

@@ -1,0 +1,1 @@
+{"time": 1798007164.1524844, "content": "def solve(data):\n    lo,hi,x=data\n    return sum(lo<=v<=hi for v in x)\n"}

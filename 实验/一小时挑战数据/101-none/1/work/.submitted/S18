@@ -1,0 +1,1 @@
+{"time": 1798007229.4616816, "content": "def solve(data):\n    target,coins=data\n    if target==0:\n        return 0\n    inf=float('inf')\n    dp=[0]+[inf]*target\n    for c in coins:\n        if c<=0: continue\n        for t in range(c,target+1):\n            if dp[t-c]+1<dp[t]:\n                dp[t]=dp[t-c]+1\n    return dp[target] if dp[target]<inf else -1\n"}

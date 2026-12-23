@@ -1,0 +1,1 @@
+{"time": 1798007200.07602, "content": "def solve(data):\n    out=[]\n    for line in data.splitlines()[1:]:\n        line=line.strip()\n        if not line: continue\n        v,u=line.split(',')\n        v=float(v)\n        if u.strip()=='in': v*=25.4\n        out.append(round(v,3))\n    return out\n"}

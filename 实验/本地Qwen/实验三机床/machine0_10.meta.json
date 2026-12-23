@@ -1,0 +1,42 @@
+{
+  "params": {
+    "scene": "machine",
+    "n_items": [
+      10
+    ],
+    "constraint": [
+      "simple",
+      "setup",
+      "scrap"
+    ],
+    "noise": 0.0,
+    "seconds_per_minute": 1.0,
+    "arms": [
+      "B",
+      "D",
+      "E",
+      "F",
+      "P"
+    ],
+    "out": "main\\machine0_10.jsonl",
+    "start": 30000,
+    "seeds": 60,
+    "ratios": [
+      0.25,
+      0.4,
+      0.55
+    ],
+    "workers": 6,
+    "port": 8081,
+    "model": "Qwen4-35B-A3B-Q6_K",
+    "wording": 0,
+    "think": "off",
+    "charge": false,
+    "K": 200,
+    "p": 0.3,
+    "rate": 100
+  },
+  "sha256": "c2b45a7897c5f25d66178196ccb0458e59d6f814579304292226656b57d83a24",
+  "model": "Qwen4-35B-A3B-Q6_K",
+  "started": "2026-12-23T06:04:36.323426+00:00"
+}

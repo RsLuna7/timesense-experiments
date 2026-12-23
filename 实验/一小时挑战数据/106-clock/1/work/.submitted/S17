@@ -1,0 +1,1 @@
+{"time": 1798014317.3006666, "content": "from math import gcd\n\n\ndef solve(data):\n    driver, driven = data\n    g = gcd(driver, driven)\n    return f'{driven // g}:{driver // g}'\n"}

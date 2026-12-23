@@ -1,0 +1,1 @@
+{"time": 1798014340.3948665, "content": "def solve(data):\n    import csv\n    import io\n    out = []\n    for row in csv.reader(io.StringIO(data)):\n        if not row or row[0].strip().lower() == 'n':\n            continue\n        val = float(row[0])\n        if row[1].strip().lower() == 'in':\n            val *= 25.4\n        out.append(round(val, 3))\n    return out\n"}

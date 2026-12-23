@@ -1,0 +1,1 @@
+{"time": 1798010713.5890682, "content": "def solve(data):\n    x=[i for i in data if i is not None]\n    return round(sum(x)/len(x),2) if x else None\n"}

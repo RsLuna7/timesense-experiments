@@ -1,0 +1,1 @@
+{"time": 1798007255.9157436, "content": "import csv, io\n\ndef solve(data):\n    out=[]\n    for row in csv.DictReader(io.StringIO(data)):\n        v=float(row['n'])\n        if row['u'].strip()=='in':\n            v*=25.4\n        out.append(round(v,3))\n    return out\n"}

@@ -1,0 +1,26 @@
+25/600, errors=0
+50/600, errors=0
+75/600, errors=0
+100/600, errors=0
+125/600, errors=0
+150/600, errors=0
+175/600, errors=0
+200/600, errors=0
+225/600, errors=0
+250/600, errors=0
+275/600, errors=0
+300/600, errors=0
+325/600, errors=0
+350/600, errors=0
+375/600, errors=0
+400/600, errors=0
+425/600, errors=0
+450/600, errors=0
+475/600, errors=0
+500/600, errors=0
+525/600, errors=0
+550/600, errors=0
+575/600, errors=0
+600/600, errors=0
+total=600, resumed=0, errors=0
+{"requests": 4412, "retries": {"401": 189}, "prompt": 1828411, "cached": 789504, "completion": 4434, "reasoning": 0, "models": {"deepseek-v4.1-flash": 4412}}

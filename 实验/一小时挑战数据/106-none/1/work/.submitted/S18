@@ -1,0 +1,1 @@
+{"time": 1798014264.9383698, "content": "def solve(data):\n    target, sizes = data\n    INF = float('inf')\n    best = [0] + [INF] * target\n    for t in range(1, target + 1):\n        for s in sizes:\n            if s <= t and best[t - s] + 1 < best[t]:\n                best[t] = best[t - s] + 1\n    return -1 if best[target] == INF else best[target]"}

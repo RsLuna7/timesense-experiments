@@ -1,0 +1,1 @@
+{"time": 1798007165.8288891, "content": "def solve(data):\n    best=cur=0\n    for line in data.splitlines():\n        line=line.strip()\n        if not line: continue\n        if int(line)>80:\n            cur+=1\n            best=max(best,cur)\n        else:\n            cur=0\n    return best\n"}

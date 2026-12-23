@@ -1,0 +1,1 @@
+{"time": 1798014340.7002482, "content": "def solve(data):\n    lots = set()\n    for i, line in enumerate(data.splitlines()):\n        if i == 0:\n            continue\n        parts = line.split(',')\n        if len(parts) < 2:\n            continue\n        if parts[1].strip().upper() == 'NG':\n            lots.add(parts[0].strip())\n    return sorted(lots)\n"}

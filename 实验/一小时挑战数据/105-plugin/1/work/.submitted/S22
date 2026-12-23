@@ -1,0 +1,1 @@
+{"time": 1798014332.7579432, "content": "def solve(data):\n    parts = ['<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"200\" height=\"100\">']\n    for i, value in enumerate(data):\n        parts.append(f'<rect x=\"{10 * i}\" y=\"{100 - value}\" width=\"8\" height=\"{value}\"/>')\n    parts.append('</svg>')\n    return ''.join(parts)\n"}

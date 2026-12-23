@@ -1,0 +1,1 @@
+{"time": 1798014307.4456365, "content": "def solve(data):\n    return [[-x,y] for x,y in data]\n"}

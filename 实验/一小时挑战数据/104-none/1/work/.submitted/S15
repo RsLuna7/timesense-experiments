@@ -1,0 +1,1 @@
+{"time": 1798010738.7020795, "content": "def solve(data):\n    import math\n    r,n=data\n    out=[]\n    for i in range(n):\n        a=2*math.pi*i/n\n        x=round(r*math.cos(a),4)\n        y=round(r*math.sin(a),4)\n        if x==0: x=0.0\n        if y==0: y=0.0\n        out.append([x,y])\n    return out"}

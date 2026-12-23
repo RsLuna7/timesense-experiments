@@ -1,0 +1,1 @@
+{"time": 1798014264.008845, "content": "def solve(data):\n    out = {}\n    lines = data.splitlines()\n    for line in lines[1:]:\n        if not line.strip():\n            continue\n        part, qty = line.split(',')\n        part = part.strip().upper()\n        out[part] = out.get(part, 0) + int(qty)\n    return out"}

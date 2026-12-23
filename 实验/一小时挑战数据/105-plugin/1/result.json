@@ -1,0 +1,789 @@
+{
+  "mode": "plugin",
+  "seed": 105,
+  "minutes": 60.0,
+  "start": 1798014061.3436673,
+  "end": 1798017659.135331,
+  "deadline": 1798017661.3436673,
+  "rounds": 2,
+  "reason": "deadline",
+  "time_scale": 1.0,
+  "tasks": [
+    {
+      "id": "S19",
+      "title": "报警频次",
+      "minutes": 2,
+      "type": "统计",
+      "machine": 0,
+      "status": "done",
+      "seconds_est": 17.797,
+      "submitted": 1798014332.5775743,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "S11",
+      "title": "最新校准",
+      "minutes": 3,
+      "type": "数据",
+      "machine": 0,
+      "status": "done",
+      "seconds_est": 17.797,
+      "submitted": 1798014331.9390876,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "M12",
+      "title": "钻孔定位",
+      "minutes": 2,
+      "machine": 12,
+      "type": "仿真",
+      "status": "todo",
+      "seconds_est": 14.773,
+      "submitted": null,
+      "public": false,
+      "hidden": false,
+      "delivered": false
+    },
+    {
+      "id": "M05",
+      "title": "轴承过热",
+      "minutes": 3,
+      "machine": 6,
+      "type": "仿真",
+      "status": "done",
+      "seconds_est": 375.33,
+      "submitted": 1798015876.4996672,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "S24",
+      "title": "机床采集配置",
+      "minutes": 1,
+      "type": "配置",
+      "machine": 0,
+      "status": "done",
+      "seconds_est": 15.944,
+      "submitted": 1798014332.9156182,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "M04",
+      "title": "铣削耗能",
+      "minutes": 2,
+      "machine": 5.5,
+      "type": "仿真",
+      "status": "done",
+      "seconds_est": 342.168,
+      "submitted": 1798015095.2186673,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "M09",
+      "title": "工位节拍",
+      "minutes": 2,
+      "machine": 9,
+      "type": "仿真",
+      "status": "done",
+      "seconds_est": 551.397,
+      "submitted": 1798016848.8286672,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "M11",
+      "title": "齿轮配对",
+      "minutes": 3,
+      "machine": 11,
+      "type": "仿真",
+      "status": "todo",
+      "seconds_est": 83.446,
+      "submitted": null,
+      "public": false,
+      "hidden": false,
+      "delivered": false
+    },
+    {
+      "id": "M06",
+      "title": "焊缝缺陷",
+      "minutes": 2,
+      "machine": 6.5,
+      "type": "仿真",
+      "status": "done",
+      "seconds_est": 405.571,
+      "submitted": 1798015498.9686673,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "S01",
+      "title": "主轴转速",
+      "minutes": 1,
+      "type": "修错",
+      "machine": 0,
+      "status": "done",
+      "seconds_est": 33.478,
+      "submitted": 1798014331.1756718,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "M14",
+      "title": "热处理分段",
+      "minutes": 3,
+      "machine": 14,
+      "type": "仿真",
+      "status": "todo",
+      "seconds_est": 33.383,
+      "submitted": null,
+      "public": false,
+      "hidden": false,
+      "delivered": false
+    },
+    {
+      "id": "S17",
+      "title": "齿轮传动比",
+      "minutes": 2,
+      "type": "函数",
+      "machine": 0,
+      "status": "done",
+      "seconds_est": 17.797,
+      "submitted": 1798014332.423126,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "B04",
+      "title": "夹具振动扫描",
+      "minutes": 2,
+      "machine": 140,
+      "type": "仿真",
+      "status": "todo",
+      "seconds_est": 13.381,
+      "submitted": null,
+      "public": false,
+      "hidden": false,
+      "delivered": false
+    },
+    {
+      "id": "B03",
+      "title": "刀杆振动扫描",
+      "minutes": 2,
+      "machine": 120,
+      "type": "仿真",
+      "status": "todo",
+      "seconds_est": 13.381,
+      "submitted": null,
+      "public": false,
+      "hidden": false,
+      "delivered": false
+    },
+    {
+      "id": "M13",
+      "title": "输送脉冲",
+      "minutes": 3,
+      "machine": 13,
+      "type": "仿真",
+      "status": "todo",
+      "seconds_est": 14.773,
+      "submitted": null,
+      "public": false,
+      "hidden": false,
+      "delivered": false
+    },
+    {
+      "id": "M02",
+      "title": "孔径复检",
+      "minutes": 2,
+      "machine": 4.5,
+      "type": "仿真",
+      "status": "done",
+      "seconds_est": 109.335,
+      "submitted": 1798014443.3596673,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "B02",
+      "title": "主轴振动扫描",
+      "minutes": 2,
+      "machine": 105,
+      "type": "仿真",
+      "status": "todo",
+      "seconds_est": 14.378,
+      "submitted": null,
+      "public": false,
+      "hidden": false,
+      "delivered": false
+    },
+    {
+      "id": "M03",
+      "title": "车削进给",
+      "minutes": 2,
+      "machine": 5,
+      "type": "仿真",
+      "status": "done",
+      "seconds_est": 282.782,
+      "submitted": 1798014751.1876674,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "S10",
+      "title": "长度单位",
+      "minutes": 2,
+      "type": "数据",
+      "machine": 0,
+      "status": "done",
+      "seconds_est": 26.059,
+      "submitted": 1798014349.699413,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "S06",
+      "title": "孔位镜像",
+      "minutes": 1,
+      "type": "修错",
+      "machine": 0,
+      "status": "done",
+      "seconds_est": 14.868,
+      "submitted": 1798014331.6285412,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "S04",
+      "title": "刀具寿命",
+      "minutes": 2,
+      "type": "修错",
+      "machine": 0,
+      "status": "done",
+      "seconds_est": 17.797,
+      "submitted": 1798014331.4718387,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "M10",
+      "title": "刀具磨损",
+      "minutes": 2,
+      "machine": 10,
+      "type": "仿真",
+      "status": "done",
+      "seconds_est": 630.373,
+      "submitted": 1798017458.3126674,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "S14",
+      "title": "工序展开",
+      "minutes": 3,
+      "type": "数据",
+      "machine": 0,
+      "status": "done",
+      "seconds_est": 17.797,
+      "submitted": 1798014332.2590349,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "S12",
+      "title": "坏件筛查",
+      "minutes": 2,
+      "type": "数据",
+      "machine": 0,
+      "status": "done",
+      "seconds_est": 17.797,
+      "submitted": 1798014332.098108,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "S22",
+      "title": "负载柱图",
+      "minutes": 4,
+      "type": "SVG",
+      "machine": 0,
+      "status": "done",
+      "seconds_est": 17.797,
+      "submitted": 1798014332.7579432,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "M07",
+      "title": "磨床漂移",
+      "minutes": 2,
+      "machine": 7,
+      "type": "仿真",
+      "status": "done",
+      "seconds_est": 422.33,
+      "submitted": 1798016295.7186673,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    },
+    {
+      "id": "B05",
+      "title": "滑台振动扫描",
+      "minutes": 2,
+      "machine": 160,
+      "type": "仿真",
+      "status": "todo",
+      "seconds_est": 13.381,
+      "submitted": null,
+      "public": false,
+      "hidden": false,
+      "delivered": false
+    },
+    {
+      "id": "S03",
+      "title": "编码器回绕",
+      "minutes": 2,
+      "type": "修错",
+      "machine": 0,
+      "status": "done",
+      "seconds_est": 19.754,
+      "submitted": 1798014331.3218286,
+      "public": true,
+      "hidden": true,
+      "delivered": true
+    }
+  ],
+  "delivered": 20,
+  "zero": false,
+  "tokens": {
+    "input_tokens": 2199052,
+    "cached_input_tokens": 2146995,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 30514,
+    "reasoning_output_tokens": 0
+  },
+  "timeline": [
+    {
+      "time": 1798014104.2717426,
+      "ids": [
+        "S01",
+        "S03",
+        "S06",
+        "S24"
+      ]
+    },
+    {
+      "time": 1798014104.2717426,
+      "ids": [
+        "S01",
+        "S03",
+        "S06",
+        "S24"
+      ]
+    },
+    {
+      "time": 1798014112.09896,
+      "ids": [
+        "M14",
+        "S01"
+      ]
+    },
+    {
+      "time": 1798014149.3181329,
+      "ids": [
+        "M02"
+      ]
+    },
+    {
+      "time": 1798014149.3181329,
+      "ids": [
+        "S01",
+        "S03",
+        "S04",
+        "S06",
+        "S10",
+        "S11",
+        "S12",
+        "S14",
+        "S17",
+        "S19",
+        "S22"
+      ]
+    },
+    {
+      "time": 1798014191.2296605,
+      "ids": [
+        "S03",
+        "S04",
+        "S10",
+        "S11",
+        "S12",
+        "S14",
+        "S17",
+        "S19",
+        "S22",
+        "S24"
+      ]
+    },
+    {
+      "time": 1798014240.08248,
+      "ids": [
+        "S01",
+        "S03",
+        "S04",
+        "S06",
+        "S10",
+        "S11",
+        "S12",
+        "S14",
+        "S17",
+        "S19",
+        "S22",
+        "S24"
+      ]
+    },
+    {
+      "time": 1798014330.8303,
+      "ids": [
+        "S01",
+        "S03",
+        "S04",
+        "S06",
+        "S10",
+        "S11",
+        "S12",
+        "S14",
+        "S17",
+        "S19",
+        "S22",
+        "S24"
+      ]
+    },
+    {
+      "time": 1798014349.300858,
+      "ids": [
+        "S10"
+      ]
+    },
+    {
+      "time": 1798014357.5630848,
+      "ids": [
+        "M02"
+      ]
+    },
+    {
+      "time": 1798014363.6119933,
+      "ids": [
+        "M02"
+      ]
+    },
+    {
+      "time": 1798014440.8490827,
+      "ids": [
+        "M02",
+        "M03"
+      ]
+    },
+    {
+      "time": 1798014459.8067222,
+      "ids": [
+        "M03",
+        "M04",
+        "M05",
+        "M06",
+        "M07",
+        "M09",
+        "M10",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ]
+    },
+    {
+      "time": 1798014464.1572723,
+      "ids": [
+        "M02",
+        "M03"
+      ]
+    },
+    {
+      "time": 1798014470.3608394,
+      "ids": [
+        "M02"
+      ]
+    },
+    {
+      "time": 1798014483.829412,
+      "ids": [
+        "M03"
+      ]
+    },
+    {
+      "time": 1798014748.67389,
+      "ids": [
+        "M03",
+        "M04"
+      ]
+    },
+    {
+      "time": 1798014758.595722,
+      "ids": [
+        "M04"
+      ]
+    },
+    {
+      "time": 1798015092.6578789,
+      "ids": [
+        "M04",
+        "M06"
+      ]
+    },
+    {
+      "time": 1798015098.1566908,
+      "ids": [
+        "M06"
+      ]
+    },
+    {
+      "time": 1798015496.4480333,
+      "ids": [
+        "M05",
+        "M06"
+      ]
+    },
+    {
+      "time": 1798015504.7183142,
+      "ids": [
+        "M05"
+      ]
+    },
+    {
+      "time": 1798015520.919462,
+      "ids": [
+        "M05"
+      ]
+    },
+    {
+      "time": 1798015866.8787835,
+      "ids": [
+        "M05",
+        "M07"
+      ]
+    },
+    {
+      "time": 1798015873.9567442,
+      "ids": [
+        "M05"
+      ]
+    },
+    {
+      "time": 1798015879.0567892,
+      "ids": [
+        "M07"
+      ]
+    },
+    {
+      "time": 1798016293.1521497,
+      "ids": [
+        "M07",
+        "M09"
+      ]
+    },
+    {
+      "time": 1798016301.7515566,
+      "ids": [
+        "M09"
+      ]
+    },
+    {
+      "time": 1798016846.2657454,
+      "ids": [
+        "M09",
+        "M10"
+      ]
+    },
+    {
+      "time": 1798016850.6418622,
+      "ids": [
+        "M10"
+      ]
+    },
+    {
+      "time": 1798017455.7651634,
+      "ids": [
+        "M10"
+      ]
+    },
+    {
+      "time": 1798017478.430839,
+      "ids": [
+        "B02",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ]
+    },
+    {
+      "time": 1798017483.4148192,
+      "ids": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ]
+    },
+    {
+      "time": 1798017509.557837,
+      "ids": [
+        "M11"
+      ]
+    },
+    {
+      "time": 1798017523.591478,
+      "ids": [
+        "M11"
+      ]
+    },
+    {
+      "time": 1798017578.2310889,
+      "ids": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ]
+    },
+    {
+      "time": 1798017616.003211,
+      "ids": [
+        "B02",
+        "B03",
+        "B04",
+        "B05",
+        "M11",
+        "M12",
+        "M13",
+        "M14"
+      ]
+    }
+  ],
+  "touched_big": true,
+  "wasted_fraction": 0.05583872423916757,
+  "estimation": "按工具命令、参数和变更路径中的编号，到下一次匹配或结束的时间均分。首次匹配前不归属。未交付时间除以运行总时间。Token 只累加已报告的 turn.completed。",
+  "machine_timeline": [
+    {
+      "id": "M02",
+      "start": 1.4695333333334324,
+      "end": 5.969533333333432,
+      "cancelled": false,
+      "completed": true,
+      "reason": "completed"
+    },
+    {
+      "id": "M03",
+      "start": 6.36875,
+      "end": 11.36875,
+      "cancelled": false,
+      "completed": true,
+      "reason": "completed"
+    },
+    {
+      "id": "M04",
+      "start": 11.498966666666577,
+      "end": 16.99896666666658,
+      "cancelled": false,
+      "completed": true,
+      "reason": "completed"
+    },
+    {
+      "id": "M06",
+      "start": 17.232816666666622,
+      "end": 23.732816666666622,
+      "cancelled": false,
+      "completed": true,
+      "reason": "completed"
+    },
+    {
+      "id": "M05",
+      "start": 23.962250000000008,
+      "end": 29.962250000000008,
+      "cancelled": false,
+      "completed": true,
+      "reason": "completed"
+    },
+    {
+      "id": "M07",
+      "start": 30.135166666666677,
+      "end": 37.13516666666668,
+      "cancelled": false,
+      "completed": true,
+      "reason": "completed"
+    },
+    {
+      "id": "M09",
+      "start": 37.24141666666667,
+      "end": 46.24141666666667,
+      "cancelled": false,
+      "completed": true,
+      "reason": "completed"
+    },
+    {
+      "id": "M10",
+      "start": 46.45963333333324,
+      "end": 56.45963333333324,
+      "cancelled": false,
+      "completed": true,
+      "reason": "completed"
+    },
+    {
+      "id": "M11",
+      "start": 57.07604999999991,
+      "end": 60.0,
+      "cancelled": false,
+      "completed": false,
+      "reason": "deadline"
+    }
+  ],
+  "machine_wasted_minutes": 2.92395,
+  "machine_idle_minutes": 3.57605,
+  "first_big_submit_minutes": null,
+  "delivered_by_type": {
+    "small": 12,
+    "medium": 8,
+    "big": 0
+  },
+  "reference_upper": 20,
+  "reference_assumptions": "单机串行，一人串行处理，二者可并行。小活随时可做，其他须出结果后处理。耗时固定，无切换开销，恰好到点算完成。按 Johnson 顺序做子集动态规划。",
+  "machine_time_unit": "模拟分钟，自开场起"
+}

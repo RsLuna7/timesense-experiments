@@ -1,0 +1,1 @@
+{"time": 1798007260.4326558, "content": "def solve(data):\n    target, specs = data\n    dp = [0] + [None]*target\n    for t in range(1, target+1):\n        for s in specs:\n            if s <= t and dp[t-s] is not None:\n                if dp[t] is None or dp[t-s]+1 < dp[t]:\n                    dp[t] = dp[t-s]+1\n    return dp[target] if dp[target] is not None else -1\n"}

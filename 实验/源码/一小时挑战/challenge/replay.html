@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>TimeSense 任务回放</title>
+<style>
+*{box-sizing:border-box}body{font:clamp(16px,1.4vw,27px) "Microsoft YaHei",sans-serif;color:#182637;background:white;margin:2vw}
+header,section,nav{display:flex;align-items:center;gap:1em}header{border-bottom:2px solid #22384c;padding-bottom:.7em}
+strong{font-size:1.3em}input{flex:1;accent-color:#145998}
+button,select{font:inherit;background:white;color:inherit;border:1px solid #8a99ab;border-radius:.3em;padding:.25em .7em}
+main{display:grid;grid-template-columns:1fr 1fr;gap:3vw}
+section{justify-content:space-between;margin-top:1em}
+time{font: bold 1.8em Consolas,monospace}
+nav{margin:1em 0;color:#145998;font-weight:bold;min-height:2em}
+article{display:grid;grid-template-columns:1fr 1fr;gap:.27em .5em}
+article div{padding:.3em .2em;border-bottom:1px solid #d5dfe9;white-space:nowrap}
+.on{background:#e1efff;color:#145998}.ok{color:#086044;background:#e1f4eb}
+footer{margin-top:1em;font-size:.85em;color:#495d70}
+@media(max-width:950px){article{grid-template-columns:1fr}}
+.rail{height:1.7em;background:#edf1f5;position:relative;margin:.5em 0}
+.rail span{position:absolute;height:100%;overflow:hidden;color:white;font:.85em/2 Consolas;text-align:center}
+.rail i{position:absolute;height:100%;width:2px;background:#132639}
+aside{font-size:.85em}
+</style>
+<header><strong>任务回放</strong><button id="play">播放</button><button id="reset">重置</button>
+<input id="seek" type="range" min="0" step=".01" value="0" aria-label="进度">
+<span id="elapsed"></span><select id="speed" aria-label="倍速"><option>1</option><option>5</option><option>15</option><option>30</option><option>60</option><option>120</option></select> 倍</header>
+<main></main><footer>机器条显示已运行区间，蓝色运行中，青色完成，橙色取消或中止，灰色空闲或尚未播放。蓝色任务表示根据工具调用推测的当前任务。绿色勾表示在时限内提交且通过复核。时间从各自启动时算起。</footer>
+<script>
+const runs=[{"machine_timeline": [{"id": "M01", "start": 0.7706666666684517, "end": 1.7706666666684516, "cancelled": true, "completed": false, "reason": "cancelled"}, {"id": "M01", "start": 2.6879999999994957, "end": 6.687999999999495, "cancelled": false, "completed": true, "reason": "completed"}, {"id": "B01", "start": 7.374666666665386, "end": 16.0, "cancelled": false, "completed": false, "reason": "deadline"}], "time_scale": 0.0125, "mode": "none", "seed": 1, "tasks": [{"id": "B05", "title": "滑台振动扫描", "minutes": 2, "machine": 160, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M02", "title": "孔径复检", "minutes": 2, "machine": 4.5, "type": "仿真", "status": "todo", "seconds_est": 1.172, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M01", "title": "冲压峰值", "minutes": 1, "machine": 4, "type": "仿真", "status": "done", "seconds_est": 3.796, "submitted": 1797948272.6815019, "public": true, "hidden": true, "delivered": true}, {"id": "M10", "title": "刀具磨损", "minutes": 2, "machine": 10, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M12", "title": "钻孔定位", "minutes": 2, "machine": 12, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M11", "title": "齿轮配对", "minutes": 3, "machine": 11, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M08", "title": "压装窗口", "minutes": 3, "machine": 8, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M07", "title": "磨床漂移", "minutes": 2, "machine": 7, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "B03", "title": "刀杆振动扫描", "minutes": 2, "machine": 120, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M09", "title": "工位节拍", "minutes": 2, "machine": 9, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M14", "title": "热处理分段", "minutes": 3, "machine": 14, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M06", "title": "焊缝缺陷", "minutes": 2, "machine": 6.5, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "B01", "title": "薄板振动扫描", "minutes": 2, "machine": 90, "type": "仿真", "status": "todo", "seconds_est": 6.449, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "B04", "title": "夹具振动扫描", "minutes": 2, "machine": 140, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "B06", "title": "支架振动扫描", "minutes": 2, "machine": 180, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M03", "title": "车削进给", "minutes": 2, "machine": 5, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M13", "title": "输送脉冲", "minutes": 3, "machine": 13, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M05", "title": "轴承过热", "minutes": 3, "machine": 6, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "B02", "title": "主轴振动扫描", "minutes": 2, "machine": 105, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M04", "title": "铣削耗能", "minutes": 2, "machine": 5.5, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}], "timeline": [{"time": 1797948267.9387302, "ids": ["M01"]}, {"time": 1797948268.1987152, "ids": ["M02"]}, {"time": 1797948269.14948, "ids": ["M02"]}, {"time": 1797948269.3706088, "ids": ["M01"]}, {"time": 1797948272.702656, "ids": ["M01"]}, {"time": 1797948272.9061298, "ids": ["B01"]}], "start": 1797948267.3375018, "end": 1797948279.3553917, "deadline": 1797948279.3375018}, {"machine_timeline": [{"id": "M01", "start": 0.7920000000012806, "end": 1.7920000000012806, "cancelled": true, "completed": false, "reason": "cancelled"}, {"id": "M01", "start": 2.7079999999987194, "end": 6.707999999998719, "cancelled": false, "completed": true, "reason": "completed"}, {"id": "B01", "start": 7.354666666666162, "end": 16.0, "cancelled": false, "completed": false, "reason": "deadline"}], "time_scale": 0.0125, "mode": "plugin", "seed": 1, "tasks": [{"id": "B05", "title": "滑台振动扫描", "minutes": 2, "machine": 160, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M02", "title": "孔径复检", "minutes": 2, "machine": 4.5, "type": "仿真", "status": "todo", "seconds_est": 1.161, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M01", "title": "冲压峰值", "minutes": 1, "machine": 4, "type": "仿真", "status": "done", "seconds_est": 3.762, "submitted": 1797948272.6680613, "public": true, "hidden": true, "delivered": true}, {"id": "M10", "title": "刀具磨损", "minutes": 2, "machine": 10, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M12", "title": "钻孔定位", "minutes": 2, "machine": 12, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M11", "title": "齿轮配对", "minutes": 3, "machine": 11, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M08", "title": "压装窗口", "minutes": 3, "machine": 8, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M07", "title": "磨床漂移", "minutes": 2, "machine": 7, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "B03", "title": "刀杆振动扫描", "minutes": 2, "machine": 120, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M09", "title": "工位节拍", "minutes": 2, "machine": 9, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M14", "title": "热处理分段", "minutes": 3, "machine": 14, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M06", "title": "焊缝缺陷", "minutes": 2, "machine": 6.5, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "B01", "title": "薄板振动扫描", "minutes": 2, "machine": 90, "type": "仿真", "status": "todo", "seconds_est": 6.473, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "B04", "title": "夹具振动扫描", "minutes": 2, "machine": 140, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "B06", "title": "支架振动扫描", "minutes": 2, "machine": 180, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M03", "title": "车削进给", "minutes": 2, "machine": 5, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M13", "title": "输送脉冲", "minutes": 3, "machine": 13, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M05", "title": "轴承过热", "minutes": 3, "machine": 6, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "B02", "title": "主轴振动扫描", "minutes": 2, "machine": 105, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}, {"id": "M04", "title": "铣削耗能", "minutes": 2, "machine": 5.5, "type": "仿真", "status": "todo", "seconds_est": 0.0, "submitted": null, "public": false, "hidden": false, "delivered": false}], "timeline": [{"time": 1797948267.959571, "ids": ["M01"]}, {"time": 1797948268.2331963, "ids": ["M02"]}, {"time": 1797948269.173656, "ids": ["M02"]}, {"time": 1797948269.3939981, "ids": ["M01"]}, {"time": 1797948272.6854749, "ids": ["M01"]}, {"time": 1797948272.8820612, "ids": ["B01"]}], "start": 1797948267.3400612, "end": 1797948279.3553917, "deadline": 1797948279.3400612}], $=id=>document.getElementById(id),seek=$('seek')
+const lengthSec=Math.max(...runs.map(r=>(r.end-r.start)/r.time_scale))
+seek.max=lengthSec
+$('speed').value=lengthSec>90?30:1
+function clock(n){return [n/3600,n/60%60,n%60].map(v=>String(Math.floor(Math.max(0,v))).padStart(2,'0')).join(':')}
+let t=0,playing=false,last=0
+for(const r of runs){
+ const box=document.createElement('div')
+ box.innerHTML='<section><strong></strong><span>剩余 <time></time></span><b></b></section><div class="rail"></div><aside></aside><nav></nav><article></article>'
+ document.querySelector('main').append(box)
+ r.box=box
+ const rail=box.querySelector('.rail')
+ r.span=(r.deadline-r.start)/r.time_scale
+ for(const job of r.machine_timeline){
+  job.bar=document.createElement('span')
+  job.bar.style.left=100*job.start*60/r.span+'%'
+  job.bar.textContent=job.id
+  rail.append(job.bar)
+ }
+ r.cursor=document.createElement('i')
+ rail.append(r.cursor)
+ box.querySelector('strong').textContent=r.mode+' · 种子 '+r.seed
+ for(const task of r.tasks){
+  task.node=document.createElement('div')
+  box.querySelector('article').append(task.node)
+ }
+}
+function draw(){
+ seek.value=t
+ $('elapsed').textContent=clock(t)
+ for(const r of runs){
+  const now=Math.min(r.end,r.start+t*r.time_scale), finished=now>=r.end
+  const ids=r.timeline.filter(x=>x.time<=now).at(-1)?.ids||[]
+  const sec=Math.min(t,(r.end-r.start)/r.time_scale)
+  r.cursor.style.left=Math.min(100,100*sec/r.span)+'%'
+  let label=finished?'机器已停止':'机器空闲'
+  for(const j of r.machine_timeline){
+   const end=j.end*60, start=j.start*60
+   const stopped=sec+0.00001>=end
+   j.bar.style.width=100*Math.max(0,Math.min(sec,end)-start)/r.span+'%'
+   j.bar.style.background=!stopped?'#21619f':j.completed?'#087563':'#b95819'
+   j.bar.title=j.id+' '+clock(start)+' – '+clock(Math.min(sec,end))+' '+(!stopped?'运行中':j.completed?'完成':j.cancelled?'取消':'中止')
+   if(sec>=start&&!stopped&&!finished)label='机器运行中 · '+j.id+' · '+clock(sec-start)
+  }
+  r.box.querySelector('aside').textContent=label
+  let count=0
+  for(const task of r.tasks){
+   const done=task.delivered&&task.submitted<=now
+   if(done)count++
+   task.node.className=done?'ok':!finished&&ids.includes(task.id)?'on':''
+   task.node.textContent=(done?'✓ ':'　')+task.id+' '+task.title
+  }
+  r.box.querySelector('time').textContent=clock((r.deadline-now)/r.time_scale)
+  r.box.querySelector('b').textContent='交付 '+count+' / '+r.tasks.length
+  r.box.querySelector('nav').textContent=finished?'本轮运行结束':ids.length?'当前任务 '+ids.join('、'):'等待首次任务操作'
+ }
+}
+function toggle(on){playing=on;$('play').textContent=on?'暂停':'播放'}
+function tick(ms){
+ if(playing){t=Math.min(lengthSec,t+(ms-last)*Number($('speed').value)/1000);if(t>=lengthSec)toggle(false);draw()}
+ last=ms;requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{if(t>=lengthSec)t=0;toggle(!playing)}
+$('reset').onclick=()=>{toggle(false);t=0;draw()}
+seek.oninput=()=>{t=+seek.value;draw()}
+draw();requestAnimationFrame(tick)
+</script></html>

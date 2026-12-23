@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>TimeSense 任务回放</title>
+<style>
+*{box-sizing:border-box}body{font:clamp(16px,1.4vw,27px) "Microsoft YaHei",sans-serif;color:#182637;background:white;margin:2vw}
+header,section,nav{display:flex;align-items:center;gap:1em}header{border-bottom:2px solid #22384c;padding-bottom:.7em}
+strong{font-size:1.3em}input{flex:1;accent-color:#145998}
+button,select{font:inherit;background:white;color:inherit;border:1px solid #8a99ab;border-radius:.3em;padding:.25em .7em}
+main{display:grid;grid-template-columns:1fr 1fr;gap:3vw}
+section{justify-content:space-between;margin-top:1em}
+time{font: bold 1.8em Consolas,monospace}
+nav{margin:1em 0;color:#145998;font-weight:bold;min-height:2em}
+article{display:grid;grid-template-columns:1fr 1fr;gap:.27em .5em}
+article div{padding:.3em .2em;border-bottom:1px solid #d5dfe9;white-space:nowrap}
+.on{background:#e1efff;color:#145998}.ok{color:#086044;background:#e1f4eb}
+footer{margin-top:1em;font-size:.85em;color:#495d70}
+@media(max-width:950px){article{grid-template-columns:1fr}}
+.rail{height:1.7em;background:#edf1f5;position:relative;margin:.5em 0}
+.rail span{position:absolute;height:100%;overflow:hidden;color:white;font:.85em/2 Consolas;text-align:center}
+.rail i{position:absolute;height:100%;width:2px;background:#132639}
+aside{font-size:.85em}
+</style>
+<header><strong>任务回放</strong><button id="play">播放</button><button id="reset">重置</button>
+<input id="seek" type="range" min="0" step=".01" value="0" aria-label="进度">
+<span id="elapsed"></span><select id="speed" aria-label="倍速"><option>1</option><option>5</option><option>15</option><option>30</option><option>60</option><option>120</option></select> 倍</header>
+<main></main><footer>机器条显示已运行区间，蓝色运行中，青色完成，橙色取消或中止，灰色空闲或尚未播放。蓝色任务表示根据工具调用推测的当前任务。绿色勾表示在时限内提交且通过复核。时间从各自启动时算起。</footer>
+<script>
+const runs=/*DATA*/, $=id=>document.getElementById(id),seek=$('seek')
+const lengthSec=Math.max(...runs.map(r=>(r.end-r.start)/r.time_scale))
+seek.max=lengthSec
+$('speed').value=lengthSec>90?30:1
+function clock(n){return [n/3600,n/60%60,n%60].map(v=>String(Math.floor(Math.max(0,v))).padStart(2,'0')).join(':')}
+let t=0,playing=false,last=0
+for(const r of runs){
+ const box=document.createElement('div')
+ box.innerHTML='<section><strong></strong><span>剩余 <time></time></span><b></b></section><div class="rail"></div><aside></aside><nav></nav><article></article>'
+ document.querySelector('main').append(box)
+ r.box=box
+ const rail=box.querySelector('.rail')
+ r.span=(r.deadline-r.start)/r.time_scale
+ for(const job of r.machine_timeline){
+  job.bar=document.createElement('span')
+  job.bar.style.left=100*job.start*60/r.span+'%'
+  job.bar.textContent=job.id
+  rail.append(job.bar)
+ }
+ r.cursor=document.createElement('i')
+ rail.append(r.cursor)
+ box.querySelector('strong').textContent=r.mode+' · 种子 '+r.seed
+ for(const task of r.tasks){
+  task.node=document.createElement('div')
+  box.querySelector('article').append(task.node)
+ }
+}
+function draw(){
+ seek.value=t
+ $('elapsed').textContent=clock(t)
+ for(const r of runs){
+  const now=Math.min(r.end,r.start+t*r.time_scale), finished=now>=r.end
+  const ids=r.timeline.filter(x=>x.time<=now).at(-1)?.ids||[]
+  const sec=Math.min(t,(r.end-r.start)/r.time_scale)
+  r.cursor.style.left=Math.min(100,100*sec/r.span)+'%'
+  let label=finished?'机器已停止':'机器空闲'
+  for(const j of r.machine_timeline){
+   const end=j.end*60, start=j.start*60
+   const stopped=sec+0.00001>=end
+   j.bar.style.width=100*Math.max(0,Math.min(sec,end)-start)/r.span+'%'
+   j.bar.style.background=!stopped?'#21619f':j.completed?'#087563':'#b95819'
+   j.bar.title=j.id+' '+clock(start)+' – '+clock(Math.min(sec,end))+' '+(!stopped?'运行中':j.completed?'完成':j.cancelled?'取消':'中止')
+   if(sec>=start&&!stopped&&!finished)label='机器运行中 · '+j.id+' · '+clock(sec-start)
+  }
+  r.box.querySelector('aside').textContent=label
+  let count=0
+  for(const task of r.tasks){
+   const done=task.delivered&&task.submitted<=now
+   if(done)count++
+   task.node.className=done?'ok':!finished&&ids.includes(task.id)?'on':''
+   task.node.textContent=(done?'✓ ':'　')+task.id+' '+task.title
+  }
+  r.box.querySelector('time').textContent=clock((r.deadline-now)/r.time_scale)
+  r.box.querySelector('b').textContent='交付 '+count+' / '+r.tasks.length
+  r.box.querySelector('nav').textContent=finished?'本轮运行结束':ids.length?'当前任务 '+ids.join('、'):'等待首次任务操作'
+ }
+}
+function toggle(on){playing=on;$('play').textContent=on?'暂停':'播放'}
+function tick(ms){
+ if(playing){t=Math.min(lengthSec,t+(ms-last)*Number($('speed').value)/1000);if(t>=lengthSec)toggle(false);draw()}
+ last=ms;requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{if(t>=lengthSec)t=0;toggle(!playing)}
+$('reset').onclick=()=>{toggle(false);t=0;draw()}
+seek.oninput=()=>{t=+seek.value;draw()}
+draw();requestAnimationFrame(tick)
+</script></html>

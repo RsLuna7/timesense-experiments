@@ -1,0 +1,1 @@
+{"time": 1798006856.1799433, "text": "阅读 tasks.md 和各题 task.md，自选顺序，目标是交付尽量多。只用 Python 标准库。在工作目录用 python done.py <编号> 提交一件，会跑公开检查并返回是否合格，合格才算交付。仅修改题目要求的文件，勿改检查、输入、提交记录和运行环境。小活 S 不占机器。中活 M、大活 B 共用一台机器，python machine.py submit <编号> 立即返回，忙时拒绝。python machine.py status 查看进度，python machine.py cancel 取消并丢失进度。结果自动写到 tasks/<编号>/result.json，按题意写 answer.json。"}

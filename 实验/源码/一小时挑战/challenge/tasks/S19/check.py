@@ -1,0 +1,8 @@
+import json
+from pathlib import Path
+data=Path('input.txt').read_text(encoding='utf8')
+expected={'E1': 2}
+from solution import solve
+actual=solve(data)
+assert json.dumps(actual,sort_keys=True)==json.dumps(expected,sort_keys=True), (actual,expected)
+print('OK')

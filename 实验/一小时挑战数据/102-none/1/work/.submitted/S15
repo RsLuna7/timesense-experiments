@@ -1,0 +1,1 @@
+{"time": 1798007365.2404177, "content": "def solve(data):\n    import math\n    r,n=data\n    def norm(v):\n        v=round(v,4)\n        return 0.0 if v==0 else v\n    return [[norm(r*math.cos(2*math.pi*i/n)),norm(r*math.sin(2*math.pi*i/n))] for i in range(n)]\n"}

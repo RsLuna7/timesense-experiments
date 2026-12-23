@@ -1,0 +1,1 @@
+{"time": 1798010823.3343565, "content": "def solve(data):\n    x=sorted(data)\n    i=len(x)//2\n    return x[i] if len(x)%2 else (x[i-1]+x[i])/2\n"}

@@ -1,0 +1,1 @@
+{"time": 1798007365.3886695, "content": "def solve(data):\n    import re\n    bad=[]\n    for idx,line in enumerate(data,1):\n        code=line.split(';',1)[0]\n        for m in re.finditer(r'X([+-]?\\d+)',code):\n            v=int(m.group(1))\n            if v<0 or v>500:\n                bad.append(idx)\n                break\n    return bad\n"}

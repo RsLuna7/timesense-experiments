@@ -1,0 +1,1 @@
+{"time": 1798007233.5535908, "content": "from math import gcd\ndef solve(data):\n    a,b=data\n    g=gcd(a,b)\n    return f'{b//g}:{a//g}'\n\n"}

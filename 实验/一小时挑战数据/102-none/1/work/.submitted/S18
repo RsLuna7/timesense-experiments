@@ -1,0 +1,1 @@
+{"time": 1798007365.536886, "content": "def solve(data):\n    target,specs=data\n    if target==0: return 0\n    inf=float('inf')\n    dp=[inf]*(target+1)\n    dp[0]=0\n    for t in range(1,target+1):\n        for s in specs:\n            if s<=t and dp[t-s]+1<dp[t]:\n                dp[t]=dp[t-s]+1\n    return -1 if dp[target]==inf else dp[target]\n"}

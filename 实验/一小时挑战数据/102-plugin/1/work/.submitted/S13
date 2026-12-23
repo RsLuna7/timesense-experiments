@@ -1,0 +1,1 @@
+{"time": 1798007256.2717907, "content": "def solve(data):\n    demand, stock = data\n    out={}\n    for k, v in demand.items():\n        gap = v - stock.get(k, 0)\n        if gap > 0:\n            out[k] = gap\n    return out\n"}

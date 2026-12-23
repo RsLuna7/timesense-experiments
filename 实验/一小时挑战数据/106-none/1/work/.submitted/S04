@@ -1,0 +1,1 @@
+{"time": 1798014263.6610994, "content": "def solve(data):\n    out = {}\n    for k, v in data:\n        out[k] = out.get(k, 0) + v\n    return out"}

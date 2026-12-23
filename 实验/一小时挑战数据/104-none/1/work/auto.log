@@ -1,0 +1,28 @@
+M01 answer: [99, 3]
+M01 done: M01 合格，已交付
+M02 submit: M02 已启动
+M02 submit: 机器忙，正在跑 M02
+M02 submit: 结果已出
+M02 answer: [3, 4, 5, 7, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+M02 done: M02 合格，已交付
+M03 submit: M03 已启动
+M03 answer: [667, 156, 4275, 5529, 700, 6204, 2610, 8460, 3300, 490, 1032, 272, 250, 1326, 1833, 3150, 675, 544, 14, 1722, 1715, 544, 1204, 1632]
+M03 done: M03 合格，已交付
+M04 submit: M04 已启动
+M04 answer: 60638
+M04 done: M04 合格，已交付
+M05 submit: M05 已启动
+M05 answer: 3
+M05 done: M05 合格，已交付
+M06 submit: M06 已启动
+M06 submit: 机器忙，正在跑 M06
+M06 answer: [285, 365, 399]
+M06 done: M06 合格，已交付
+M08 submit: M08 已启动
+M08 answer: 4
+M08 done: M08 合格，已交付
+M09 submit: M09 已启动
+M09 submit: 结果已出
+M09 answer: 89
+M09 done: M09 合格，已交付
+M11 submit: M11 已启动

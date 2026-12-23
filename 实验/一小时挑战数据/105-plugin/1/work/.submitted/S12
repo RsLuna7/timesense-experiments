@@ -1,0 +1,1 @@
+{"time": 1798014332.098108, "content": "def solve(data):\n    import csv, io\n    lots = set()\n    for row in csv.DictReader(io.StringIO(data)):\n        if row['status'].strip().upper() == 'NG':\n            lots.add(row['lot'].strip())\n    return sorted(lots)\n"}

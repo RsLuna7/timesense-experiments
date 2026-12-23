@@ -1,0 +1,1 @@
+{"time": 1798014470.2763584, "content": "def solve(data):\n    import csv, io\n    out = {}\n    for row in csv.DictReader(io.StringIO(data)):\n        key = row['part'].strip().upper()\n        out[key] = out.get(key, 0) + int(row['qty'])\n    return out\n"}

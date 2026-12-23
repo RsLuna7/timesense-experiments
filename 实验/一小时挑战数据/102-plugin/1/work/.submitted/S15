@@ -1,0 +1,1 @@
+{"time": 1798007260.1347306, "content": "import math\n\ndef solve(data):\n    radius, n = data\n    pts=[]\n    for i in range(n):\n        a = 2*math.pi*i/n\n        x = round(radius*math.cos(a), 4)\n        y = round(radius*math.sin(a), 4)\n        if x == 0:\n            x = 0.0\n        if y == 0:\n            y = 0.0\n        pts.append([x, y])\n    return pts\n"}
